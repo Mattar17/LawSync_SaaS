@@ -2,8 +2,8 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { authStorage } from "./authStorage";
 import { useUserStore } from "../zustandStore/userStore";
 
-const BASE_URL = (import.meta.env.VITE_BASE_URL ?? "http://localhost:8000").replace(/\/+$/, "");
-const API_KEY = import.meta.env.VITE_API_KEY ?? "00043cfe7d9b38d97ce32f7bfa80ebdcdaa969ad848d1dc74224dd3abe7aea50";
+const BASE_URL = (import.meta.env.VITE_BASE_URL || "").replace(/\/+$/, "");
+const API_KEY = import.meta.env.VITE_API_KEY || "";
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,

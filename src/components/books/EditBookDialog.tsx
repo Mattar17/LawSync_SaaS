@@ -33,7 +33,7 @@ interface EditBookDialogProps {
 
 export default function EditBookDialog({
   book,
-  categories,
+  categories = [],
   onOpenChange,
   updating,
   onSave,
@@ -86,7 +86,7 @@ export default function EditBookDialog({
                 <SelectValue placeholder="اختر القسم" />
               </SelectTrigger>
               <SelectContent>
-                {categories.map((category) => (
+                {(categories || []).map((category) => (
                   <SelectItem key={category.id} value={category.id}>
                     {category.name}
                   </SelectItem>

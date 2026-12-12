@@ -26,17 +26,18 @@ import {
   Briefcase,
   Command,
   LayoutDashboard,
-  MessageSquare,
   MoreVertical,
   Settings,
   ListChecks,
+  Users,
+  FileText,
+  BookOpen,
 } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { jwtDecode, type JwtPayload } from "jwt-decode";
-import Cookies from "js-cookie";
 import { useUserStore } from "@/zustandStore/userStore";
 import { authStorage } from "@/api/authStorage";
 import { TooltipProvider } from "./ui/tooltip";
@@ -55,15 +56,27 @@ const navWorkspace = [
     exact: false,
   },
   {
+    title: "الموكلين",
+    route: "/dashboard/clients",
+    icon: Users,
+    exact: false,
+  },
+  {
     title: "المهام",
     route: "/dashboard/tasks",
     icon: ListChecks,
     exact: false,
   },
   {
-    title: "الرسائل",
-    route: "/dashboard/messages",
-    icon: MessageSquare,
+    title: "النماذج والمستندات",
+    route: "/dashboard/documents",
+    icon: FileText,
+    exact: false,
+  },
+  {
+    title: "المكتبة القانونية",
+    route: "/dashboard/library",
+    icon: BookOpen,
     exact: false,
   },
   {
@@ -79,6 +92,7 @@ interface MyJwtPayload extends JwtPayload {
   lawyer_email?: string;
   lawyer_id?: string;
 }
+
 export default function AppSidebar() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -107,6 +121,10 @@ export default function AppSidebar() {
 
   const getTargetRoute = (item: (typeof navWorkspace)[number]) => {
     if (item.exact) {
+      return item.route;
+    }
+    // Library and Documents can be opened directly or with office
+    if (item.route === "/dashboard/library" || item.route === "/dashboard/documents") {
       return item.route;
     }
     return currentOffice?.id ? `${item.route}/${currentOffice.id}` : item.route;
@@ -141,13 +159,14 @@ export default function AppSidebar() {
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarHeader>
+
         <SidebarContent className="gap-1 px-2 py-4">
           {user?.isAdmin && (
             <SidebarMenuButton
-              className="mb-2 rounded-lg text-[#b8975a] hover:bg-[#f5eee1]"
-              onClick={() => navigate("/admin/books")}
+              className="mb-2 rounded-lg text-[#b8975a] hover:bg-[#f5eee1] font-bold"
+              onClick={() => navigate("/admin")}
             >
-              صفحة الأدمن
+              لوحة تحكم الأدمن
             </SidebarMenuButton>
           )}
           <SidebarGroup>
@@ -163,7 +182,7 @@ export default function AppSidebar() {
                     className="rounded-lg text-[#7c879b] hover:bg-[#f7f8fa] data-[active=true]:bg-[#f5eee1] data-[active=true]:text-[#8a6a34]"
                   >
                     <Link to={getTargetRoute(item)}>
-                      <item.icon />
+                      <item.icon className="size-4 shrink-0" />
                       <span>{item.title}</span>
                     </Link>
                   </SidebarMenuButton>
@@ -223,16 +242,14 @@ export default function AppSidebar() {
                       navigate(`/dashboard/profile/${decoded?.lawyer_id}`)
                     }
                   >
-                    Profile
+                    الملف الشخصي
                   </DropdownMenuItem>
-                  <DropdownMenuItem>Billing</DropdownMenuItem>
-                  <DropdownMenuItem>Notifications</DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
-                    className="text-destructive"
+                    className="text-destructive font-bold"
                     onClick={() => signOut()}
                   >
-                    Sign out
+                    تسجيل الخروج
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

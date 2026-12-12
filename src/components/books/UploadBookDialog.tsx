@@ -38,7 +38,7 @@ export default function UploadBookDialog({
   open,
   onOpenChange,
   uploading,
-  categories,
+  categories = [],
   defaultCategoryId,
   onUpload,
 }: UploadBookDialogProps) {
@@ -86,7 +86,7 @@ export default function UploadBookDialog({
                 <SelectValue placeholder="اختر القسم" />
               </SelectTrigger>
               <SelectContent>
-                {categories.map((category) => (
+                {(categories || []).map((category) => (
                   <SelectItem key={category.id} value={category.id}>
                     {category.name}
                   </SelectItem>
